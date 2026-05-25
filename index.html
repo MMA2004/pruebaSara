@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serena – Acompañamiento para mujeres</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rose:#E8547A;
+  --rose-light:#FBEAF0;
+  --rose-mid:#F4C0D1;
+  --fuchsia:#C2185B;
+  --lavender:#9B59A8;
+  --lavender-light:#F3EEF9;
+  --purple-deep:#6A3D8F;
+  --cream:#FFF8F9;
+  --white:#FFFFFF;
+  --text-dark:#2A1A2E;
+  --text-mid:#5A3D5C;
+  --text-soft:#8B6A8E;
+  --border-light:rgba(196,100,140,0.15);
+  --shadow:0 4px 24px rgba(196,100,140,0.12);
+  --shadow-sm:0 2px 12px rgba(196,100,140,0.08);
+  --r:16px;
+  --r-sm:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,248,249,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:60px}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--rose);letter-spacing:-0.02em}
+.nav-links{display:flex;gap:0.5rem;align-items:center}
+.nav-link{background:none;border:none;font-family:'Nunito Sans',sans-serif;font-size:0.875rem;color:var(--text-mid);cursor:pointer;padding:0.4rem 0.8rem;border-radius:20px;transition:all 0.2s}
+.nav-link:hover{background:var(--rose-light);color:var(--rose)}
+.nav-cta{background:var(--rose);color:#fff;border:none;font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:0.875rem;padding:0.5rem 1.25rem;border-radius:20px;cursor:pointer;transition:all 0.2s}
+.nav-cta:hover{background:var(--fuchsia);transform:translateY(-1px)}
+
+/* SCREENS */
+.screen{display:none;min-height:100vh;padding-top:60px}
+.screen.active{display:block}
+
+/* ==================== LANDING ==================== */
+#landing{background:var(--cream)}
+.hero{min-height:calc(100vh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 1.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-120px;right:-120px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(232,84,122,0.12) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(155,89,168,0.1) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--rose-light);border:1px solid var(--rose-mid);color:var(--fuchsia);font-size:0.8rem;font-weight:700;padding:0.35rem 1rem;border-radius:20px;margin-bottom:1.5rem;letter-spacing:0.03em}
+.hero-badge span{font-size:0.9rem}
+h1.hero-title{font-family:'DM Serif Display',serif;font-size:clamp(2rem,5vw,3.4rem);color:var(--text-dark);line-height:1.15;max-width:640px;margin-bottom:1.25rem}
+h1.hero-title em{color:var(--rose);font-style:italic}
+p.hero-sub{font-size:1.05rem;color:var(--text-mid);max-width:500px;line-height:1.7;margin-bottom:2.5rem}
+.hero-buttons{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-primary{background:var(--rose);color:#fff;border:none;font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:1rem;padding:0.85rem 2.25rem;border-radius:30px;cursor:pointer;transition:all 0.25s;box-shadow:0 4px 16px rgba(232,84,122,0.35)}
+.btn-primary:hover{background:var(--fuchsia);transform:translateY(-2px);box-shadow:0 6px 20px rgba(232,84,122,0.45)}
+.btn-secondary{background:transparent;color:var(--rose);border:2px solid var(--rose);font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:1rem;padding:0.82rem 2.25rem;border-radius:30px;cursor:pointer;transition:all 0.25s}
+.btn-secondary:hover{background:var(--rose-light)}
+.hero-pills{display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;margin-top:3rem}
+.pill{background:#fff;border:1px solid var(--border-light);color:var(--text-mid);font-size:0.82rem;padding:0.4rem 0.9rem;border-radius:20px;display:flex;align-items:center;gap:0.35rem;box-shadow:var(--shadow-sm)}
+.pill-icon{font-size:1rem}
+
+/* TRUST SECTION */
+.trust-section{background:#fff;padding:4rem 1.5rem;border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light)}
+.section-label{text-align:center;font-size:0.78rem;font-weight:700;letter-spacing:0.1em;color:var(--rose);text-transform:uppercase;margin-bottom:0.75rem}
+.section-title{font-family:'DM Serif Display',serif;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--text-dark);text-align:center;margin-bottom:1rem}
+.section-sub{text-align:center;color:var(--text-mid);max-width:520px;margin:0 auto 2.5rem;line-height:1.7}
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;max-width:860px;margin:0 auto}
+.trust-card{background:var(--cream);border:1px solid var(--border-light);border-radius:var(--r);padding:1.5rem;text-align:center;transition:transform 0.2s,box-shadow 0.2s}
+.trust-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.trust-icon{width:52px;height:52px;background:var(--rose-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.4rem}
+.trust-card h3{font-size:1rem;font-weight:700;color:var(--text-dark);margin-bottom:0.4rem}
+.trust-card p{font-size:0.85rem;color:var(--text-soft);line-height:1.6}
+.trust-disclaimer{text-align:center;margin-top:2rem;font-size:0.82rem;color:var(--text-soft);background:var(--rose-light);display:inline-block;padding:0.6rem 1.5rem;border-radius:20px;border:1px solid var(--rose-mid)}
+.trust-disclaimer-wrap{text-align:center}
+
+/* HOW IT WORKS */
+.how-section{padding:4rem 1.5rem;max-width:900px;margin:0 auto}
+.steps{display:flex;flex-direction:column;gap:1rem;margin-top:2rem;max-width:600px;margin-left:auto;margin-right:auto}
+.step{display:flex;align-items:flex-start;gap:1.25rem;background:#fff;border:1px solid var(--border-light);border-radius:var(--r);padding:1.25rem 1.5rem}
+.step-num{width:40px;height:40px;min-width:40px;background:var(--rose);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem}
+.step-text h4{font-weight:700;font-size:0.95rem;color:var(--text-dark);margin-bottom:0.25rem}
+.step-text p{font-size:0.85rem;color:var(--text-soft);line-height:1.6}
+
+/* ==================== REGISTER ==================== */
+#register{background:var(--cream)}
+.form-screen{max-width:520px;margin:0 auto;padding:2.5rem 1.5rem}
+.form-header{text-align:center;margin-bottom:2rem}
+.form-header h2{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--text-dark);margin-bottom:0.5rem}
+.form-header p{font-size:0.9rem;color:var(--text-soft)}
+.form-card{background:#fff;border:1px solid var(--border-light);border-radius:var(--r);padding:2rem;box-shadow:var(--shadow-sm)}
+.form-group{margin-bottom:1.25rem}
+label{display:block;font-size:0.85rem;font-weight:700;color:var(--text-mid);margin-bottom:0.4rem}
+input,select,textarea{width:100%;padding:0.75rem 1rem;border:1.5px solid var(--border-light);border-radius:var(--r-sm);font-family:'Nunito Sans',sans-serif;font-size:0.95rem;color:var(--text-dark);background:#fff;transition:border-color 0.2s,box-shadow 0.2s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(232,84,122,0.12)}
+textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.btn-full{width:100%;background:var(--rose);color:#fff;border:none;font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:1rem;padding:0.9rem;border-radius:30px;cursor:pointer;transition:all 0.25s;box-shadow:0 4px 16px rgba(232,84,122,0.3);margin-top:0.5rem}
+.btn-full:hover{background:var(--fuchsia);transform:translateY(-1px)}
+.form-note{font-size:0.78rem;color:var(--text-soft);text-align:center;margin-top:1rem;line-height:1.5}
+
+/* ==================== DASHBOARD ==================== */
+#dashboard{background:var(--cream)}
+.dash-wrap{max-width:780px;margin:0 auto;padding:2rem 1.5rem}
+.dash-greeting{margin-bottom:1.5rem}
+.dash-greeting h2{font-family:'DM Serif Display',serif;font-size:1.9rem;color:var(--text-dark)}
+.dash-greeting p{color:var(--text-soft);font-size:0.9rem;margin-top:0.25rem}
+.reminder-card{background:linear-gradient(135deg,var(--rose) 0%,var(--fuchsia) 100%);border-radius:var(--r);padding:1.75rem;color:#fff;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.reminder-card::before{content:'💊';position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);font-size:3.5rem;opacity:0.25}
+.reminder-card .reminder-label{font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;opacity:0.85;margin-bottom:0.5rem}
+.reminder-card h3{font-size:1.3rem;font-weight:700;margin-bottom:1rem}
+.reminder-status{display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem}
+.status-dot{width:10px;height:10px;border-radius:50%;background:#fff;opacity:0.6}
+.status-dot.done{background:#4eff9e;opacity:1;box-shadow:0 0 8px rgba(78,255,158,0.6)}
+.status-text{font-size:0.9rem;opacity:0.9}
+.btn-tomé{background:#fff;color:var(--rose);border:none;font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:0.95rem;padding:0.7rem 1.75rem;border-radius:30px;cursor:pointer;transition:all 0.2s}
+.btn-tomé:hover{background:var(--rose-light);transform:translateY(-1px)}
+.confirm-msg{display:none;margin-top:0.75rem;font-size:0.88rem;opacity:0.9;animation:fadein 0.4s}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.dash-card{background:#fff;border:1px solid var(--border-light);border-radius:var(--r);padding:1.5rem;cursor:pointer;transition:all 0.2s;text-align:center}
+.dash-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--rose-mid)}
+.dash-card-icon{font-size:2rem;margin-bottom:0.75rem}
+.dash-card h4{font-weight:700;color:var(--text-dark);margin-bottom:0.25rem}
+.dash-card p{font-size:0.82rem;color:var(--text-soft)}
+
+/* ==================== CHAT ==================== */
+#chat-screen{background:var(--cream)}
+.chat-wrap{max-width:700px;margin:0 auto;padding:1.5rem;display:flex;flex-direction:column;height:calc(100vh - 60px)}
+.chat-header{background:#fff;border:1px solid var(--border-light);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:1rem;display:flex;align-items:center;gap:1rem}
+.chat-avatar{width:48px;height:48px;background:linear-gradient(135deg,var(--rose),var(--lavender));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.chat-header-info h3{font-weight:700;color:var(--text-dark);font-size:1rem}
+.chat-header-info p{font-size:0.78rem;color:var(--text-soft)}
+.chat-badge{background:var(--rose-light);color:var(--fuchsia);font-size:0.72rem;font-weight:700;padding:0.2rem 0.65rem;border-radius:10px;margin-left:0.5rem;border:1px solid var(--rose-mid)}
+.chat-messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:1rem;padding:0.5rem 0;min-height:0}
+.msg{max-width:85%;animation:fadein 0.3s}
+.msg-bot{align-self:flex-start}
+.msg-user{align-self:flex-end}
+.msg-bubble{padding:0.9rem 1.1rem;border-radius:var(--r);font-size:0.9rem;line-height:1.65}
+.msg-bot .msg-bubble{background:#fff;border:1px solid var(--border-light);color:var(--text-dark);border-bottom-left-radius:4px}
+.msg-user .msg-bubble{background:var(--rose);color:#fff;border-bottom-right-radius:4px}
+.msg-name{font-size:0.73rem;color:var(--text-soft);margin-bottom:0.25rem;font-weight:600}
+.msg-user .msg-name{text-align:right;color:var(--text-soft)}
+.quick-wrap{margin-top:0.75rem}
+.quick-label{font-size:0.78rem;color:var(--text-soft);margin-bottom:0.5rem;font-weight:600}
+.quick-grid{display:flex;flex-direction:column;gap:0.5rem}
+.quick-btn{background:#fff;border:1.5px solid var(--border-light);border-radius:var(--r-sm);padding:0.65rem 1rem;font-family:'Nunito Sans',sans-serif;font-size:0.85rem;color:var(--text-mid);cursor:pointer;text-align:left;transition:all 0.18s;line-height:1.4}
+.quick-btn:hover{border-color:var(--rose);color:var(--rose);background:var(--rose-light)}
+.chat-input-area{margin-top:1rem;display:flex;gap:0.75rem}
+.chat-input{flex:1;padding:0.75rem 1rem;border:1.5px solid var(--border-light);border-radius:30px;font-family:'Nunito Sans',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s}
+.chat-input:focus{border-color:var(--rose)}
+.chat-send{background:var(--rose);border:none;color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.1rem;transition:background 0.2s;display:flex;align-items:center;justify-content:center}
+.chat-send:hover{background:var(--fuchsia)}
+
+/* ==================== COMMUNITY ==================== */
+#community{background:var(--cream)}
+.comm-wrap{max-width:720px;margin:0 auto;padding:2rem 1.5rem}
+.comm-header{text-align:center;margin-bottom:2rem}
+.comm-header h2{font-family:'DM Serif Display',serif;font-size:1.9rem;color:var(--text-dark);margin-bottom:0.4rem}
+.comm-header p{font-size:0.9rem;color:var(--text-soft)}
+.comm-rules{background:#fff;border:1px solid var(--border-light);border-radius:var(--r);padding:1.25rem 1.5rem;margin-bottom:1.5rem}
+.comm-rules h4{font-weight:700;font-size:0.9rem;color:var(--text-dark);margin-bottom:0.75rem}
+.rules-list{display:flex;flex-wrap:wrap;gap:0.5rem}
+.rule-tag{background:var(--rose-light);color:var(--fuchsia);font-size:0.78rem;padding:0.3rem 0.75rem;border-radius:20px;border:1px solid var(--rose-mid)}
+.comm-disclaimer{background:var(--lavender-light);border:1px solid rgba(155,89,168,0.2);border-radius:var(--r-sm);padding:0.75rem 1rem;font-size:0.8rem;color:var(--lavender);margin-bottom:1.5rem;text-align:center}
+.comm-messages{display:flex;flex-direction:column;gap:1rem}
+.comm-msg{background:#fff;border:1px solid var(--border-light);border-radius:var(--r);padding:1.25rem 1.5rem}
+.comm-msg-head{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem}
+.comm-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;flex-shrink:0}
+.comm-msg-meta{flex:1}
+.comm-msg-meta strong{font-size:0.88rem;color:var(--text-dark);display:block}
+.comm-msg-meta span{font-size:0.75rem;color:var(--text-soft)}
+.comm-msg p{font-size:0.9rem;color:var(--text-mid);line-height:1.65}
+.comm-tag{font-size:0.72rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:10px;margin-left:0.5rem}
+.tag-anuncio{background:var(--rose-light);color:var(--fuchsia);border:1px solid var(--rose-mid)}
+.tag-consejo{background:#e8f4fd;color:#1565C0;border:1px solid #bee3f8}
+.tag-apoyo{background:var(--lavender-light);color:var(--lavender);border:1px solid rgba(155,89,168,0.2)}
+
+/* ==================== FOOTER ==================== */
+footer{background:var(--text-dark);color:#fff;padding:3rem 1.5rem 2rem}
+.footer-inner{max-width:900px;margin:0 auto}
+.footer-logo{font-family:'DM Serif Display',serif;font-size:1.75rem;color:var(--rose);margin-bottom:0.5rem}
+.footer-tagline{font-size:0.85rem;color:rgba(255,255,255,0.5);margin-bottom:2rem}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;margin-bottom:2rem}
+.footer-col h5{font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.75rem}
+.footer-col a,.footer-col span{display:block;font-size:0.88rem;color:rgba(255,255,255,0.65);margin-bottom:0.4rem;cursor:pointer;text-decoration:none;transition:color 0.2s}
+.footer-col a:hover{color:var(--rose)}
+.footer-medical{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:var(--r-sm);padding:1rem 1.25rem;font-size:0.8rem;color:rgba(255,255,255,0.5);line-height:1.6;margin-bottom:1.5rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap}
+.footer-bottom span{font-size:0.8rem;color:rgba(255,255,255,0.3)}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .form-row{grid-template-columns:1fr}
+  .nav-links .nav-link:not(.nav-cta){display:none}
+  .chat-wrap{padding:1rem}
+  .quick-btn{font-size:0.82rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Serena</div>
+  <div class="nav-links">
+    <button class="nav-link" onclick="showScreen('landing')">Inicio</button>
+    <button class="nav-link" onclick="showScreen('dashboard')">Mi Panel</button>
+    <button class="nav-link" onclick="showScreen('chat-screen')">Chat</button>
+    <button class="nav-link" onclick="showScreen('community')">Comunidad</button>
+    <button class="nav-cta" onclick="showScreen('register')">Comenzar</button>
+  </div>
+</nav>
+
+<!-- ==================== LANDING ==================== -->
+<div id="landing" class="screen active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge"><span>💊</span> Para mujeres que usan pastillas anticonceptivas</div>
+    <h1 class="hero-title">Información segura para <em>entender tu método</em></h1>
+    <p class="hero-sub">Acompañamiento digital para mujeres que usan pastillas anticonceptivas, con información validada por ginecólogos.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="showScreen('register')">Comenzar</button>
+      <button class="btn-secondary" onclick="showScreen('dashboard')">Ya tengo cuenta</button>
+    </div>
+    <div class="hero-pills">
+      <div class="pill"><span class="pill-icon">💬</span> Chat 24/7</div>
+      <div class="pill"><span class="pill-icon">⏰</span> Recordatorios diarios</div>
+      <div class="pill"><span class="pill-icon">👩‍⚕️</span> Info validada</div>
+      <div class="pill"><span class="pill-icon">🤝</span> Comunidad de mujeres</div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust-section">
+    <p class="section-label">Confianza médica</p>
+    <h2 class="section-title">Tu salud merece información confiable</h2>
+    <p class="section-sub">En Serena todo el contenido está revisado con rigor médico para que puedas tomar decisiones informadas.</p>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon">👩‍⚕️</div>
+        <h3>Validado por ginecólogos</h3>
+        <p>Cada respuesta e información disponible es revisada por profesionales en ginecología.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">🔄</div>
+        <h3>Contenido actualizado</h3>
+        <p>Revisamos periódicamente la información para mantenerla al día con las recomendaciones médicas vigentes.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">📚</div>
+        <h3>Fuentes confiables</h3>
+        <p>Basado en MedlinePlus y otras fuentes médicas de referencia reconocidas internacionalmente.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">🔒</div>
+        <h3>Tu privacidad primero</h3>
+        <p>Tu información es privada y nunca se comparte sin tu consentimiento.</p>
+      </div>
+    </div>
+    <div class="trust-disclaimer-wrap">
+      <p class="trust-disclaimer">⚠️ La información presentada es educativa y no reemplaza una consulta médica profesional.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <p class="section-label">Cómo funciona</p>
+    <h2 class="section-title" style="text-align:center;margin-bottom:0.5rem">Simple, claro y a tu ritmo</h2>
+    <p class="section-sub">Serena se adapta a tu rutina para que usar tu método anticonceptivo sea más fácil y seguro.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text"><h4>Crea tu cuenta</h4><p>Registra tu nombre, edad y los datos de tu pastilla en pocos minutos.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text"><h4>Registra tu pastilla y horario</h4><p>Dinos qué pastilla usas y a qué hora la tomas para personalizar tu experiencia.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text"><h4>Recibe recordatorios</h4><p>Te avisamos cada día a tu hora para que nunca olvides tu toma.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text"><h4>Consulta el chat cuando tengas dudas</h4><p>Nuestro chat está disponible 24/7 con respuestas validadas por ginecólogos.</p></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-text"><h4>Participa en la comunidad</h4><p>Un espacio seguro de acompañamiento con otras mujeres.</p></div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-text"><h4>Usa tu método con más confianza</h4><p>Entiende mejor tu anticonceptivo y toma decisiones informadas.</p></div></div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <button class="btn-primary" onclick="showScreen('register')">Empezar ahora</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Serena</div>
+      <div class="footer-tagline">Acompañamiento digital para mujeres que usan pastillas anticonceptivas.</div>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h5>Producto</h5>
+          <span onclick="showScreen('chat-screen')">Chat de apoyo</span>
+          <span onclick="showScreen('community')">Comunidad</span>
+          <span onclick="showScreen('dashboard')">Recordatorios</span>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <span>Política de privacidad</span>
+          <span>Términos y condiciones</span>
+          <span>Aviso de cookies</span>
+        </div>
+        <div class="footer-col">
+          <h5>Contacto</h5>
+          <span>hola@serena.app</span>
+          <span>Instagram</span>
+        </div>
+      </div>
+      <div class="footer-medical">⚕️ Aviso médico: La información presentada en Serena es de carácter educativo y no reemplaza la consulta con un profesional de salud. Ante cualquier duda médica, consulta a tu ginecólogo o médico de confianza.</div>
+      <div class="footer-bottom"><span>© 2025 Serena. Todos los derechos reservados.</span><span>Basado en MedlinePlus</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== REGISTER ==================== -->
+<div id="register" class="screen">
+  <div class="form-screen">
+    <div class="form-header">
+      <h2>Bienvenida a Serena 💕</h2>
+      <p>Cuéntanos un poco sobre ti para personalizar tu experiencia.</p>
+    </div>
+    <div class="form-card">
+      <div class="form-group">
+        <label>Tu nombre</label>
+        <input type="text" id="reg-nombre" placeholder="¿Cómo te llamas?" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Edad</label>
+          <input type="number" id="reg-edad" placeholder="Ej: 24" min="15" max="55" />
+        </div>
+        <div class="form-group">
+          <label>Hora de toma</label>
+          <input type="time" id="reg-hora" value="20:00" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Pastilla anticonceptiva que usas</label>
+        <select id="reg-pastilla">
+          <option value="">Selecciona o escribe...</option>
+          <option>Slinda</option>
+          <option>Microgynon</option>
+          <option>Yasmin</option>
+          <option>Diane 35</option>
+          <option>Cerazette</option>
+          <option>Otra (escríbela abajo)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Fecha en que empezaste a tomarla</label>
+        <input type="date" id="reg-fecha" />
+      </div>
+      <div class="form-group">
+        <label>¿Cuál es tu principal duda o necesidad?</label>
+        <textarea id="reg-duda" placeholder="Ej: Me olvido seguido de tomarla, o me preocupan los efectos secundarios..."></textarea>
+      </div>
+      <button class="btn-full" onclick="guardarRegistro()">Guardar y continuar →</button>
+      <p class="form-note">🔒 Tu información es privada y se usa solo para personalizar tu experiencia en Serena.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DASHBOARD ==================== -->
+<div id="dashboard" class="screen">
+  <div class="dash-wrap">
+    <div class="dash-greeting">
+      <h2 id="dash-name">Hola, bienvenida 💕</h2>
+      <p id="dash-date">Hoy es un buen día para cuidarte.</p>
+    </div>
+
+    <div class="reminder-card">
+      <div class="reminder-label">Recordatorio de hoy</div>
+      <h3 id="dash-reminder">Hoy debes tomar tu pastilla a las 8:00 p.m.</h3>
+      <div class="reminder-status">
+        <div class="status-dot" id="status-dot"></div>
+        <span class="status-text" id="status-text">Pendiente</span>
+      </div>
+      <button class="btn-tomé" id="btn-tome" onclick="registrarToma()">✓ Ya la tomé</button>
+      <p class="confirm-msg" id="confirm-msg">✨ Toma registrada. Nos vemos mañana a la misma hora.</p>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-card" onclick="showScreen('chat-screen')">
+        <div class="dash-card-icon">💬</div>
+        <h4>Chat 24/7</h4>
+        <p>Resuelve tus dudas con información validada por ginecólogos.</p>
+      </div>
+      <div class="dash-card" onclick="showScreen('community')">
+        <div class="dash-card-icon">🤝</div>
+        <h4>Comunidad de mujeres</h4>
+        <p>Un espacio seguro de acompañamiento y apoyo.</p>
+      </div>
+      <div class="dash-card" onclick="showScreen('landing')">
+        <div class="dash-card-icon">⏰</div>
+        <h4>Recordatorio de pastilla</h4>
+        <p>Tu recordatorio diario configurado a tu hora.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CHAT ==================== -->
+<div id="chat-screen" class="screen">
+  <div class="chat-wrap">
+    <div class="chat-header">
+      <div class="chat-avatar">🌸</div>
+      <div class="chat-header-info">
+        <h3>Serena – Chat de Apoyo <span class="chat-badge">👩‍⚕️ Info validada</span></h3>
+        <p>Información validada por ginecólogos · Basada en MedlinePlus</p>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+      <div class="msg msg-bot">
+        <div class="msg-name">Serena</div>
+        <div class="msg-bubble">Hola, estoy aquí para ayudarte. Recuerda que esta información es orientativa y no reemplaza una consulta médica profesional. ¿Qué necesitas consultar hoy?</div>
+        <div class="quick-wrap">
+          <div class="quick-label">Preguntas frecuentes:</div>
+          <div class="quick-grid" id="quick-options"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <input class="chat-input" type="text" id="chat-input" placeholder="Escribe tu pregunta..." onkeydown="if(event.key==='Enter')enviarMensaje()" />
+      <button class="chat-send" onclick="enviarMensaje()">↑</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== COMMUNITY ==================== -->
+<div id="community" class="screen">
+  <div class="comm-wrap">
+    <div class="comm-header">
+      <h2>Comunidad Serena 🤝</h2>
+      <p>Un espacio seguro de acompañamiento, apoyo y tranquilidad.</p>
+    </div>
+
+    <div class="comm-rules">
+      <h4>Normas de nuestra comunidad:</h4>
+      <div class="rules-list">
+        <span class="rule-tag">💕 Respeto y empatía</span>
+        <span class="rule-tag">🔒 Privacidad garantizada</span>
+        <span class="rule-tag">🚫 Sin juicios</span>
+        <span class="rule-tag">✅ Información verificada</span>
+        <span class="rule-tag">🤝 Sin discriminación</span>
+      </div>
+    </div>
+
+    <div class="comm-disclaimer">
+      ℹ️ Las experiencias compartidas en esta comunidad son personales. No reemplazan la orientación de un profesional de salud.
+    </div>
+
+    <div class="comm-messages">
+      <div class="comm-msg">
+        <div class="comm-msg-head">
+          <div class="comm-avatar" style="background:var(--rose-light);color:var(--rose)">📢</div>
+          <div class="comm-msg-meta">
+            <strong>Equipo Serena <span class="comm-tag tag-anuncio">Anuncio</span></strong>
+            <span>Hoy · Información general</span>
+          </div>
+        </div>
+        <p>Recordatorio: tomar tu pastilla a la misma hora cada día ayuda a mantener la rutina y la eficacia del método. Si tienes dudas sobre los horarios, pregúntale al chat de Serena.</p>
+      </div>
+
+      <div class="comm-msg">
+        <div class="comm-msg-head">
+          <div class="comm-avatar" style="background:#e8f4fd;color:#1565C0">💡</div>
+          <div class="comm-msg-meta">
+            <strong>Equipo Serena <span class="comm-tag tag-consejo">Consejo</span></strong>
+            <span>Ayer · Rutinas de toma</span>
+          </div>
+        </div>
+        <p>¿Se te olvida tomar la pastilla? Una buena estrategia es asociarla a algo que ya haces a diario, como lavarte los dientes por la noche o poner el cargador del celular. ¡Prueba y cuéntanos cómo te va!</p>
+      </div>
+
+      <div class="comm-msg">
+        <div class="comm-msg-head">
+          <div class="comm-avatar" style="background:var(--lavender-light);color:var(--lavender)">🌸</div>
+          <div class="comm-msg-meta">
+            <strong>Equipo Serena <span class="comm-tag tag-apoyo">Apoyo</span></strong>
+            <span>Hace 2 días</span>
+          </div>
+        </div>
+        <p>No estás sola. Muchas dudas sobre anticonceptivos son muy comunes y merecen respuestas claras. Aquí estamos para acompañarte sin juicios y con información confiable.</p>
+      </div>
+
+      <div class="comm-msg">
+        <div class="comm-msg-head">
+          <div class="comm-avatar" style="background:var(--rose-light);color:var(--rose)">📢</div>
+          <div class="comm-msg-meta">
+            <strong>Equipo Serena <span class="comm-tag tag-anuncio">Anuncio</span></strong>
+            <span>Hace 3 días · Seguridad de la información</span>
+          </div>
+        </div>
+        <p>Antes de seguir consejos sobre anticonceptivos que leas en internet o redes sociales, verifica que vengan de una fuente confiable como MedlinePlus o un profesional de salud. Si tienes dudas, pregúntale a nuestra Serena.</p>
+      </div>
+
+      <div class="comm-msg">
+        <div class="comm-msg-head">
+          <div class="comm-avatar" style="background:var(--lavender-light);color:var(--lavender)">🌸</div>
+          <div class="comm-msg-meta">
+            <strong>Equipo Serena <span class="comm-tag tag-apoyo">Apoyo</span></strong>
+            <span>Hace 4 días · Señales de alerta</span>
+          </div>
+        </div>
+        <p>Recuerda: si tienes síntomas fuertes, dolor inusual o algo que te preocupe, consúltalo con un profesional de salud. Serena te acompaña, pero tu médico o ginecóloga son quienes pueden darte atención personalizada.</p>
+      </div>
+
+      <div class="comm-msg">
+        <div class="comm-msg-head">
+          <div class="comm-avatar" style="background:#e8f4fd;color:#1565C0">💡</div>
+          <div class="comm-msg-meta">
+            <strong>Equipo Serena <span class="comm-tag tag-consejo">Consejo</span></strong>
+            <span>Hace 5 días · Bienestar</span>
+          </div>
+        </div>
+        <p>Si notas cambios en tu cuerpo mientras usas la pastilla, anótalos. Saber cuándo empezaron, con qué frecuencia pasan y qué tan intensos son te ayudará a tener una conversación más informada con tu ginecóloga.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DATOS CHATBOT =====
+const faqs = [
+  {
+    q:"Se me olvidó tomar una pastilla Slinda, ¿qué hago?",
+    r:`Tranquila, depende del momento en que la olvidaste.
+
+<b>Si olvidaste una pastilla en la primera semana</b> y tuviste relaciones sexuales en la semana anterior al olvido, puede existir riesgo de embarazo. En ese caso, consulta con tu médico.
+
+<b>Si olvidaste una entre los días 8 y 14</b>, tómala apenas te acuerdes, aunque tengas que tomar dos a la vez. Luego sigue con la hora normal. La protección se mantiene.
+
+<b>Si olvidaste una entre los días 15 y 24</b>, tómala apenas te acuerdes. Cuando llegues a las pastillas verdes de placebo, no las tomes: bótalas y empieza nueva caja directamente.
+
+<b>Si olvidaste una pastilla verde</b>, no pasa nada: son placebo y no afectan la eficacia.`
+  },
+  {
+    q:"¿Qué efectos secundarios pueden pasar con Slinda?",
+    r:`Los más frecuentes pueden ser dolor de cabeza, náuseas, dolor abdominal, cambios en el deseo sexual, cambios de humor, acné, molestias en los senos, sangrado irregular o aumento de peso.
+
+También pueden aparecer con menor frecuencia: mareos, vómitos, infecciones vaginales, ansiedad, quistes en los ovarios, sequedad vaginal o caída del pelo.
+
+Si algún síntoma es intenso o te preocupa, consulta con tu médico.`
+  },
+  {
+    q:"¿Qué efectos secundarios graves puede generar Slinda?",
+    r:`Los efectos secundarios graves son poco comunes, pero pueden incluir cáncer de mama, trombosis o trastornos psiquiátricos.
+
+La trombosis es la formación de coágulos de sangre en los vasos sanguíneos. El riesgo puede ser mayor si hay antecedentes familiares, obesidad, inmovilización prolongada o cirugía mayor.
+
+Aunque la probabilidad es muy baja, debes consultar a un médico si tienes síntomas intensos o señales de alerta.`
+  },
+  {
+    q:"Estoy tomando Slinda con otros medicamentos, ¿qué pasa?",
+    r:`Algunos medicamentos pueden hacer que Slinda sea menos efectiva o causar sangrados inesperados.
+
+Esto puede ocurrir con medicamentos para epilepsia, tuberculosis, VIH, hepatitis C, hongos, depresión, o productos naturales como la hierba de San Juan.
+
+Si tomas otro medicamento por poco tiempo, puede que necesites un método adicional como preservativo, a veces hasta 28 días después de suspenderlo. Consulta siempre con un profesional antes de combinar medicamentos.`
+  },
+  {
+    q:"¿Cuándo debo contactar a un médico?",
+    r:`Debes contactar a un médico si presentas:
+• Dolor intenso o hinchazón en una pierna
+• Dolor en el pecho sin explicación
+• Dificultad para respirar o tos con sangre
+• Dolor intenso en el estómago o abdomen bajo
+• Piel o ojos amarillos, orina muy oscura
+• Si vas a operarte o estarás inmovilizada
+• Sangrado vaginal inusual e intenso
+• Sospecha de embarazo
+
+Si tienes alguno de estos síntomas, busca atención médica.`
+  },
+  {
+    q:"¿Cómo debo tomar Slinda?",
+    r:"Debes tomar una pastilla todos los días a la misma hora. Lo ideal es que entre una pastilla y la siguiente pasen siempre 24 horas. La consistencia en el horario es clave para su eficacia."
+  },
+  {
+    q:"¿Cuándo no debo tomar Slinda?",
+    r:"No debes tomar Slinda si eres alérgica a la drospirenona, si tienes coágulos de sangre, enfermedad hepática activa, insuficiencia renal, cáncer sensible a hormonas, sangrado vaginal inexplicable, embarazo o sospecha de embarazo. Consulta con tu médico si tienes factores de riesgo para coágulos."
+  },
+  {
+    q:"¿Cómo puedo empezar a tomar Slinda?",
+    r:`Si no venías tomando ningún otro anticonceptivo, empieza Slinda el <b>primer día de tu periodo</b>.
+
+Si cambias desde otra pastilla, empieza cuando se acaben las pastillas activas del método anterior, sin tomar las placebo.
+
+Si vienes de un anillo o parche, empieza Slinda el mismo día en que te lo retiren.`
+  },
+  {
+    q:"¿Qué hago si quiero dejar de tomar Slinda?",
+    r:"Puedes dejar de tomarla cuando quieras. Pero desde el día en que la dejas, ya no estarás protegida frente al embarazo. Si no quieres quedar embarazada, usa otro método anticonceptivo y consulta con tu médico para elegir el más adecuado."
+  },
+  {
+    q:"¿Qué hago si llevo varios días con diarrea o vómito?",
+    r:"Si tienes vómito o diarrea intensa durante varios días, puede que tu cuerpo no haya absorbido bien la pastilla. Esta situación se parece a cuando se olvida una pastilla. En ese caso, usa un método anticonceptivo adicional como preservativo y consulta con un médico si los síntomas continúan."
+  }
+];
+
+// ===== INIT =====
+function init(){
+  const now=new Date();
+  const dias=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+  const meses=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  document.getElementById('dash-date').textContent=`${dias[now.getDay()]}, ${now.getDate()} de ${meses[now.getMonth()]} de ${now.getFullYear()}`;
+  buildQuickOptions();
+}
+
+function buildQuickOptions(){
+  const container=document.getElementById('quick-options');
+  container.innerHTML='';
+  faqs.slice(0,5).forEach((f,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quick-btn';
+    btn.textContent=f.q;
+    btn.onclick=()=>responderFAQ(i);
+    container.appendChild(btn);
+  });
+  const moreBtns=faqs.slice(5);
+  if(moreBtns.length){
+    const more=document.createElement('button');
+    more.className='quick-btn';
+    more.textContent='Ver más preguntas...';
+    more.onclick=()=>{
+      container.innerHTML='';
+      faqs.forEach((f,i)=>{
+        const btn=document.createElement('button');
+        btn.className='quick-btn';
+        btn.textContent=f.q;
+        btn.onclick=()=>responderFAQ(i);
+        container.appendChild(btn);
+      });
+    };
+    container.appendChild(more);
+  }
+}
+
+function responderFAQ(idx){
+  const msgs=document.getElementById('chat-messages');
+  // user msg
+  const uDiv=document.createElement('div');
+  uDiv.className='msg msg-user';
+  uDiv.innerHTML=`<div class="msg-name">Tú</div><div class="msg-bubble">${faqs[idx].q}</div>`;
+  msgs.appendChild(uDiv);
+  // remove quick options from first message
+  const qw=msgs.querySelector('.quick-wrap');
+  if(qw)qw.style.display='none';
+  // bot response
+  setTimeout(()=>{
+    const bDiv=document.createElement('div');
+    bDiv.className='msg msg-bot';
+    bDiv.innerHTML=`<div class="msg-name">Serena</div><div class="msg-bubble">${faqs[idx].r.replace(/\n/g,'<br>')}<br><br><small style="color:var(--text-soft);font-size:0.78rem">⚕️ Esta información es orientativa y no reemplaza una consulta médica profesional.</small></div>`;
+    // add quick options again
+    const qw2=document.createElement('div');
+    qw2.className='quick-wrap';
+    qw2.innerHTML='<div class="quick-label">¿Otra pregunta?</div><div class="quick-grid" id="quick-options"></div>';
+    msgs.appendChild(bDiv);
+    msgs.appendChild(qw2);
+    buildQuickOptions();
+    msgs.scrollTop=msgs.scrollHeight;
+  },600);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function enviarMensaje(){
+  const inp=document.getElementById('chat-input');
+  const txt=inp.value.trim();
+  if(!txt)return;
+  const msgs=document.getElementById('chat-messages');
+  const uDiv=document.createElement('div');
+  uDiv.className='msg msg-user';
+  uDiv.innerHTML=`<div class="msg-name">Tú</div><div class="msg-bubble">${txt}</div>`;
+  msgs.appendChild(uDiv);
+  inp.value='';
+  setTimeout(()=>{
+    const bDiv=document.createElement('div');
+    bDiv.className='msg msg-bot';
+    bDiv.innerHTML=`<div class="msg-name">Serena</div><div class="msg-bubble">Gracias por tu pregunta. Para responderla con precisión y responsabilidad, te recomiendo usar las opciones frecuentes de abajo, donde encontrarás información validada por ginecólogos. Si tu duda es urgente o tienes síntomas que te preocupen, consulta directamente con tu médico.<br><br><small style="color:var(--text-soft);font-size:0.78rem">⚕️ Esta información es orientativa y no reemplaza una consulta médica profesional.</small></div>`;
+    msgs.appendChild(bDiv);
+    msgs.scrollTop=msgs.scrollHeight;
+  },700);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function guardarRegistro(){
+  const nombre=document.getElementById('reg-nombre').value.trim();
+  const hora=document.getElementById('reg-hora').value;
+  if(!nombre){alert('Por favor ingresa tu nombre.');return;}
+  const [h,m]=hora.split(':');
+  const h12=parseInt(h)>=12?`${parseInt(h)===12?12:parseInt(h)-12}:${m} p.m.`:`${parseInt(h)===0?12:parseInt(h)}:${m} a.m.`;
+  document.getElementById('dash-name').textContent=`Hola, ${nombre} 💕`;
+  document.getElementById('dash-reminder').textContent=`Hoy debes tomar tu pastilla a las ${h12}.`;
+  showScreen('dashboard');
+}
+
+function registrarToma(){
+  document.getElementById('status-dot').classList.add('done');
+  document.getElementById('status-text').textContent='¡Tomada hoy!';
+  document.getElementById('btn-tome').style.display='none';
+  const msg=document.getElementById('confirm-msg');
+  msg.style.display='block';
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+init();
+</script>
+</body>
+</html>
